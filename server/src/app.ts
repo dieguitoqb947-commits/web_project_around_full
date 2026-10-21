@@ -1,12 +1,14 @@
 import express from "express"
 import router from "./routes/index.js"
 import mongoose from "mongoose"
+import cors  from "cors"
 import { errorHandler } from "./middleware/error-handler.js"
 
 
 const app = express()
 const PORT = 3001
 
+app.use(cors({ origin: "http://localhost:3000" }));
 mongoose.connect("mongodb://localhost:27017/aroundb")
 .then(() => {
   console.warn("Conectado a MongoDB")
