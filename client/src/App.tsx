@@ -11,25 +11,42 @@ import Login from './components/Login/Login';
 import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
-import { getCurrentUser, signin } from './utils/Auth';
+import { getCurrentUser, signin, signup } from './utils/Auth';
 import type { UserCredentials } from './interfaces/UserData';
-
+import Register from './components/Register/Register';
+import InfoToolTip from './components/InfoToolTip/InfoToolTip';
+  
 
 function App() {
     const [currentUserData, setCurrentUserData] = useState<UserData | null>(null)
     const [cards, setCards] = useState<CardData[]>([])
     const [popup, setPopup] = useState<PopupConfig | null>(null)
+    const [authFeedback, setAuthFeedback] = useState<"success" | "error" | null>(null)
 
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleLogin =  async (credentials: UserCredentials) => {
-      const { token } = await signin(credentials);
-      const user =  await getCurrentUser(token);
-      login(token, user);
-      navigate('/');
+    const handleLogin = async (credentials: UserCredentials) => {
+      try {
+        const { token } = await signin(credentials);
+        const user = await getCurrentUser(token);
+        login(token, user);
+        navigate('/');
+      } catch {
+        setAuthFeedback("error");
+      }
     }
-    
+
+    const handleRegister = async ( credentials: UserCredentials) => {
+      await signup(credentials);
+      setAuthFeedback("success");
+    }
+
+    const handleCloseAuthFeedback = () => {
+      const wasRegistrationSuccessful = authFeedback === "success";
+      setAuthFeedback(null);
+      if (wasRegistrationSuccessful) navigate('/login');
+    }
 
     useEffect (() => {
       (async () => {
@@ -111,6 +128,7 @@ const handleAddCard = async (cardData: CardData) => {
 
 
   return (
+    <>
     <Routes>
       <Route element={<ProtectedRoute />}>
       <Route 
@@ -135,8 +153,15 @@ const handleAddCard = async (cardData: CardData) => {
       </Route>
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/register" element={<Register onRegister={handleRegister} />} />
       </Route>
-        </Routes>
+    </Routes>
+    <InfoToolTip
+      isOpen={authFeedback !== null}
+      isSuccess={authFeedback === "success"}
+      onClose={handleCloseAuthFeedback}
+    />
+    </>
   )
 }
 

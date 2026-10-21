@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import './Header.css';
 
 
 function getNavLinkClass({ isActive }: { isActive: boolean }) {
@@ -30,9 +29,7 @@ function Header() {
           {isAuthenticated ? (
             <>
             <p className="header__text">{currentUser?.email}</p>
-            <NavLink to="/" className={getNavLinkClass}>
-            Recetas
-          </NavLink>
+            
           <button className="header__logout-btn"  onClick={handleLogout}>Cerrar sesión</button>
           </>
           ) : (

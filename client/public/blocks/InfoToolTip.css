@@ -1,0 +1,138 @@
+.info-tooltip {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: rgb(0 0 0 / 80%);
+}
+
+.info-tooltip__dialog {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 430px);
+  min-height: 330px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 36px 35px;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #000;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.info-tooltip__close {
+  position: absolute;
+  top: -42px;
+  right: -42px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.info-tooltip__close::before,
+.info-tooltip__close::after {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 32px;
+  height: 3px;
+  background-color: #fff;
+  content: "";
+  transition: opacity 0.2s ease;
+}
+
+.info-tooltip__close::before {
+  transform: rotate(45deg);
+}
+
+.info-tooltip__close::after {
+  transform: rotate(-45deg);
+}
+
+.info-tooltip__close:hover::before,
+.info-tooltip__close:hover::after {
+  opacity: 0.6;
+}
+
+.info-tooltip__icon {
+  box-sizing: border-box;
+  display: grid;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.info-tooltip__icon_success {
+  color: #000;
+}
+
+.info-tooltip__icon_error {
+  color: #f00;
+}
+
+.info-tooltip__icon svg {
+  width: 48px;
+  height: 48px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.info-tooltip__message {
+  max-width: 330px;
+  margin: 24px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+@media screen and (max-width: 568px) {
+  .info-tooltip {
+    padding: 30px;
+  }
+
+  .info-tooltip__dialog {
+    width: min(100%, 280px);
+    min-height: 280px;
+    padding: 40px 24px 30px;
+    border-radius: 10px;
+  }
+
+  .info-tooltip__close {
+    top: -38px;
+    right: -26px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .info-tooltip__close::before,
+  .info-tooltip__close::after {
+    top: 11px;
+    width: 24px;
+    height: 2px;
+  }
+
+  .info-tooltip__icon {
+    width: 78px;
+    height: 78px;
+  }
+
+  .info-tooltip__message {
+    margin-top: 21px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+}

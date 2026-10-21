@@ -1,25 +1,89 @@
 .header {
   min-height: 120px;
-  font-family: "Inter", Arial, sans-serif;
   display: flex;
   align-items: center;
+  gap: 20px;
   border-bottom: 1px solid rgba(84, 84, 84, 0.7);
+  font-family: "Inter", Arial, sans-serif;
 }
 
 .header__logo {
+  flex-shrink: 0;
   width: 173px;
   height: 33px;
+  margin-right: auto;
   object-fit: contain;
+}
+
+.header__text {
+  margin: 0;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.header__nav-link {
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.header__nav-link:hover {
+  opacity: 0.6;
+}
+
+.header__nav-link_active {
+  font-weight: 600;
+}
+
+.header__logout-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a9a9a9;
+  cursor: pointer;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.header__logout-btn:hover {
+  opacity: 0.6;
 }
 
 @media screen and (max-width: 544px) {
   .header {
     min-height: 85px;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 0;
   }
 
   .header__logo {
     width: 126px;
     height: 24px;
     margin: 0 0 0 7px;
+    margin-right: auto;
+  }
+
+  .header__text {
+    flex-basis: 100%;
+    order: 1;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: right;
+  }
+
+  .header__nav-link,
+  .header__logout-btn {
+    font-size: 14px;
+    line-height: 17px;
   }
 }
