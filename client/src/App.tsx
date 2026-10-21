@@ -1,0 +1,113 @@
+import './index.css'
+import Header from './components/Header/Header'
+import Main from './components/Main/Main'
+import Footer from './components/Footer/Footer'
+import { useState, useEffect} from 'react'
+import type { UserData, CardData, PopupConfig } from './types/types'
+import { api } from './utils/Api'
+import CurrentUserContext from './contexts/CurrentUserContext'
+
+
+function App() {
+    const [currentUserData, setCurrentUserData] = useState<UserData | null>(null)
+    const [cards, setCards] = useState<CardData[]>([])
+    const [popup, setPopup] = useState<PopupConfig | null>(null)
+
+    useEffect (() => {
+      (async () => {
+        try {
+          const [userData, initialCards] = await Promise.all([
+            api.getUserInfo(),
+            api.getInitialCards()
+          ]);
+          setCurrentUserData(userData)
+          setCards(initialCards)
+          
+        } catch (error) {
+          console.log(error)
+        }
+      })()
+        
+    }, [])
+
+    const handleCardLike = async (card: CardData) => {
+    const isLiked = card.isLiked;
+    try {
+    const apiCall = isLiked
+      ? api.changeLikeCardStatus(card._id, true)
+      : api.changeLikeCardStatus(card._id, false);
+    const newCard = await apiCall;
+    setCards((state) => state.map((c) => c._id === card._id ? newCard : c));
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+const handleCardDelete = async (card: CardData) => {
+  try {
+    await api.deleteCard(card._id);
+    setCards((state) => state.filter((c) => c._id !== card._id));
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+const handleUpdateProfile = async (name: string, description: string) => {
+  try {
+    const updatedUser = await api.editUserInfo({ name, about: description });
+    setCurrentUserData(updatedUser);
+    handleClosePopup();
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+const handleUpdateAvatar = async (avatarUrl: string) => {
+  try {
+    const updatedUser = await api.updateAvatar({ avatar: avatarUrl });
+    setCurrentUserData(updatedUser);
+    handleClosePopup();
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+const handleAddCard = async (cardData: CardData) => {
+  try {
+    const newCard = await api.addCard(cardData);
+    setCards((state) => [newCard, ...state]);
+    handleClosePopup();
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+
+      function handleOpenPopup(popup: PopupConfig): void {
+      setPopup(popup)
+    }
+      function handleClosePopup(): void {
+      setPopup(null)
+    }
+
+
+
+  return (
+    <CurrentUserContext.Provider value={{currentUser: currentUserData, handleUpdateProfile, handleUpdateAvatar, handleAddCard }}>
+      <div className="page__content">
+        <Header />
+        <Main
+          cards={cards}
+          handleOpenPopup={handleOpenPopup}
+          handleClosePopup={handleClosePopup}
+          popup={popup}
+          onCardLike={handleCardLike}
+          onCardDelete={handleCardDelete}
+        />
+        <Footer />
+      </div>
+    </CurrentUserContext.Provider>
+  )
+}
+
+export default App
