@@ -6,12 +6,30 @@ import { useState, useEffect} from 'react'
 import type { UserData, CardData, PopupConfig } from './types/types'
 import { api } from './utils/Api'
 import CurrentUserContext from './contexts/CurrentUserContext'
+import { Routes, Route } from "react-router-dom";
+import Login from './components/Login/Login';
+import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute/ProtectedRoute';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './contexts/AuthContext';
+import { getCurrentUser, signin } from './utils/Auth';
+import type { UserCredentials } from './interfaces/UserData';
 
 
 function App() {
     const [currentUserData, setCurrentUserData] = useState<UserData | null>(null)
     const [cards, setCards] = useState<CardData[]>([])
     const [popup, setPopup] = useState<PopupConfig | null>(null)
+
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogin =  async (credentials: UserCredentials) => {
+      const { token } = await signin(credentials);
+      const user =  await getCurrentUser(token);
+      login(token, user);
+      navigate('/');
+    }
+    
 
     useEffect (() => {
       (async () => {
@@ -93,6 +111,11 @@ const handleAddCard = async (cardData: CardData) => {
 
 
   return (
+    <Routes>
+      <Route element={<ProtectedRoute />}>
+      <Route 
+      path="/" 
+      element = {
     <CurrentUserContext.Provider value={{currentUser: currentUserData, handleUpdateProfile, handleUpdateAvatar, handleAddCard }}>
       <div className="page__content">
         <Header />
@@ -107,6 +130,13 @@ const handleAddCard = async (cardData: CardData) => {
         <Footer />
       </div>
     </CurrentUserContext.Provider>
+      }
+      />
+      </Route>
+      <Route element={<PublicRoute />}>
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+      </Route>
+        </Routes>
   )
 }
 

@@ -1,0 +1,77 @@
+.header {
+  gap: 20px;
+}
+
+.header__logo {
+  flex-shrink: 0;
+  margin-right: auto;
+}
+
+.header__text {
+  margin: 0;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.header__nav-link {
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.header__nav-link:hover {
+  opacity: 0.6;
+}
+
+.header__nav-link_active {
+  font-weight: 600;
+}
+
+.header__logout-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a9a9a9;
+  cursor: pointer;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.header__logout-btn:hover {
+  opacity: 0.6;
+}
+
+@media screen and (max-width: 544px) {
+  .header {
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .header__logo {
+    margin-right: auto;
+  }
+
+  .header__text {
+    flex-basis: 100%;
+    order: 1;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: right;
+  }
+
+  .header__nav-link,
+  .header__logout-btn {
+    font-size: 14px;
+    line-height: 17px;
+  }
+}

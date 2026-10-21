@@ -4,3 +4,9 @@ export interface UserData {
   about: string
   avatar: string
 }
+
+export interface UserCredentials {
+    password: string
+    email: string
+  
+}

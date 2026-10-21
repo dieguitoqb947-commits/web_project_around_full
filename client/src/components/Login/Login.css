@@ -1,0 +1,191 @@
+.login-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 0 40px 40px;
+  background-color: #000;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.login__header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 880px;
+  min-height: 120px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(84, 84, 84, 0.7);
+}
+
+.login__logo {
+  display: block;
+  width: 173px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.login__register-link,
+.login__signup-prompt a {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.login__register-link {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.login__register-link:hover,
+.login__signup-prompt a:hover {
+  opacity: 0.6;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 358px;
+  margin: 53px auto 0;
+}
+
+.login__form .form__title {
+  margin: 0 0 43px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 29px;
+  text-align: center;
+}
+
+.login__form .form__input-container {
+  margin: 0;
+}
+
+.login__form .form__input-container + .form__input-container {
+  margin-top: 33px;
+}
+
+.login__form .form__label {
+  display: block;
+  font-size: 0;
+  line-height: 0;
+}
+
+.login__form .form__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 22px;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 2px solid #ccc;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.login__form .form__input::placeholder {
+  color: #ccc;
+  opacity: 1;
+}
+
+.login__form .form__input:focus {
+  border-bottom-color: #fff;
+}
+
+.login__form .form__submit-btn {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  margin-top: clamp(100px, 29.8vh, 203px);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 2px;
+  background-color: #fff;
+  color: #000;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+  transition: opacity 0.2s ease;
+  
+}
+
+.login__form .form__submit-btn:hover {
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.login__form .form__submit-btn:disabled {
+  cursor: default;
+}
+
+.login__signup-prompt {
+  margin: 14px 0 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.login__form .form__error {
+  margin: 12px 0 0;
+  color: #f66;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media screen and (max-width: 568px) {
+  .login-page {
+    padding: 0 20px 28px;
+  }
+
+  .login__header {
+    min-height: 85px;
+  }
+
+  .login__logo {
+    width: 126px;
+    height: 24px;
+  }
+
+  .login__register-link {
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .login__form {
+    max-width: 358px;
+    margin-top: 45px;
+  }
+
+  .login__form .form__title {
+    margin-bottom: 36px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .login__form .form__input-container + .form__input-container {
+    margin-top: 25px;
+  }
+
+  .login__form .form__submit-btn {
+    margin-top: clamp(90px, 22vh, 150px);
+    font-size: 16px;
+  }
+
+  .login__signup-prompt {
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
