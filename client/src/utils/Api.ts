@@ -15,11 +15,15 @@ export default class Api {
 
 
 
-    private checkResponse<T>(res: Response): Promise<T> {
-        if(res.ok){
-            return  res.json() as Promise<T>
+    private async checkResponse<T>(res: Response): Promise<T> {
+        const response = await res.json()
+        if (!res.ok) {
+            throw new Error(response.message || `Error: ${res.status}`)
         }
-        throw new Error(`Error: ${res.status}`)
+
+        return (response && typeof response === "object" && "data" in response
+            ? response.data
+            : response) as T
     
     }
 
