@@ -102,33 +102,21 @@ const handleCardDelete = async (card: CardData) => {
 };
 
 const handleUpdateProfile = async (name: string, description: string) => {
-  try {
-    const updatedUser = await api.editUserInfo({ name, about: description });
-    setCurrentUserData(updatedUser);
-    handleClosePopup();
-  } catch (error) {
-    console.error(error);
-  }
+  const updatedUser = await api.editUserInfo({ name, about: description });
+  setCurrentUserData(updatedUser);
+  handleClosePopup();
 };
 
 const handleUpdateAvatar = async (avatarUrl: string) => {
-  try {
-    const updatedUser = await api.updateAvatar({ avatar: avatarUrl });
-    setCurrentUserData(updatedUser);
-    handleClosePopup();
-  } catch (error) {
-    console.error(error);
-  }
+  const updatedUser = await api.updateAvatar({ avatar: avatarUrl });
+  setCurrentUserData(updatedUser);
+  handleClosePopup();
 };
 
 const handleAddCard = async (cardData: CardData) => {
-  try {
-    const newCard = await api.addCard(cardData);
-    setCards((state) => [newCard, ...state]);
-    handleClosePopup();
-  } catch (error) {
-    console.error(error);
-  }
+  const newCard = await api.addCard(cardData);
+  setCards((state) => [newCard, ...state]);
+  handleClosePopup();
 };
 
 

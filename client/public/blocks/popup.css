@@ -132,6 +132,16 @@
   display: block;
 }
 
+.popup__input[aria-invalid="true"] {
+  border-color: red;
+  border-bottom-width: 2px;
+}
+
+.popup__input[aria-invalid="true"] + .popup__input-error,
+.popup__input[aria-invalid="true"] + .popup__error {
+  display: block;
+}
+
 .popup__button_disabled {
   color: #cccccc;
   cursor: not-allowed;
@@ -160,6 +170,11 @@
 
 .popup__input:focus {
   outline: none;
+}
+
+
+.popup__input_invalid + .popup__error {
+  display: block;
 }
 
 @media screen and (max-width: 544px) {

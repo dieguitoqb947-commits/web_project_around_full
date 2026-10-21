@@ -8,7 +8,7 @@ type RegisterProps = {
 };
 
 export default function RegisterPage({ onRegister }: RegisterProps) {
-  const { values, isValid, handleChange } = useFormWithValidation();
+  const { values, isValid, errors, handleChange, handleBlur } = useFormWithValidation();
   const [submitError, setSubmitError] = useState("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -53,7 +53,15 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
               placeholder="Correo electrónico"
               value={values.email ?? ""}
               onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby="register-email-error"
             />
+            {errors.email && (
+              <span id="register-email-error" className="form__error">
+                {errors.email}
+              </span>
+            )}
           </label>
         </div>
 
@@ -70,7 +78,15 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
               placeholder="Contraseña"
               value={values.password ?? ""}
               onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby="register-password-error"
             />
+            {errors.password && (
+              <span id="register-password-error" className="form__error">
+                {errors.password}
+              </span>
+            )}
           </label>
         </div>
 

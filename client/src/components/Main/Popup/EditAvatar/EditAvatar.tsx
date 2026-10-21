@@ -3,30 +3,45 @@ import { useContext } from 'react'
 import CurrentUserContext from '../../../../contexts/CurrentUserContext'
 
 export function EditAvatar() {
+  const [ error, setError] = useState('')
+  const [ apiError, setApiError] = useState('')
   const { handleUpdateAvatar } = useContext(CurrentUserContext)
   const avatarInputRef =  useRef<HTMLInputElement>(null)
   const [buttonDisabled, setButtonDisable] = useState(true)
 
 
 
-    function handleInputChange() {
-      if(avatarInputRef.current) {
-        setButtonDisable(avatarInputRef.current.value.trim() === "")
-      }
+    function handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
+      const input = event.currentTarget;
+       setButtonDisable(!input.validity.valid)
+       setError(input.validationMessage)
+    }
+
+    function handleInputBlur(event: React.FocusEvent<HTMLInputElement>) {
+       setError(event.currentTarget.validationMessage)
     }
 
 
-  function handleSubmitAvatar (e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmitAvatar (e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if(!avatarInputRef.current || avatarInputRef.current.value.trim() === ""){
-      return
-    } 
+    const input = avatarInputRef.current;
+ 
+    if (!input || !input.validity.valid) {
+      setError(input?.validationMessage ?? "");
+      return;
+    }
   
-    handleUpdateAvatar(avatarInputRef.current.value)
-    avatarInputRef.current.value = ""
-   
-    
-    
+    try {
+  await handleUpdateAvatar(input.value);
+  input.value = "";
+  setButtonDisable(true);
+  setError("");
+  setApiError("");
+} catch (error) {
+  setApiError(
+    error instanceof Error ? error.message : "No se pudo actualizar el avatar."
+  );
+}
   }
 
   return (
@@ -41,13 +56,18 @@ export function EditAvatar() {
               required
               ref={avatarInputRef}
               onChange={handleInputChange}
+              onBlur={handleInputBlur}
+              aria-invalid={Boolean(error)}
+              aria-describedby="avatar-input-error"
               />
-            <span className="popup__input-error" id="avatar-input-error"></span>
+            <span className="popup__input-error" id="avatar-input-error">{error}</span>
+            {apiError && (<span className="popup__input-error popup__input-error_visible" id="avatar-api-error">{apiError}</span>)}
             </label>
             <button
               className={`button popup__button ${buttonDisabled ? 'popup__button_disabled' : ''}`}
               type="submit"
               disabled={buttonDisabled}
+
             >
               Guardar
             </button>

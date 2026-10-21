@@ -10,7 +10,7 @@ type LoginProps = {
 };
 
 export default function LoginPage({ onLogin }: LoginProps) {
-  const { values, isValid, handleChange } = useFormWithValidation();
+  const { values, errors, isValid, handleChange, handleBlur } = useFormWithValidation();
   const [submitError, setSubmitError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -55,7 +55,15 @@ export default function LoginPage({ onLogin }: LoginProps) {
               placeholder="Correo electrónico"
               value={values.email ?? ""}
               onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby="login-email-error"
             />
+            {errors.email && (
+              <span id="login-email-error" className="form__error">
+                {errors.email}
+              </span>
+            )}
           </label>
         </div>
 
@@ -72,7 +80,15 @@ export default function LoginPage({ onLogin }: LoginProps) {
               placeholder="Contraseña"
               value={values.password ?? ""}
               onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby="login-password-error"
             />
+            {errors.password && (
+              <span id="login-password-error" className="form__error">
+                {errors.password}
+              </span>
+            )}
           </label>
         </div>
 

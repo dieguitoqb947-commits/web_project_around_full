@@ -4,9 +4,14 @@ type FormValues = Record<string, string>;
 type FormErrors = Record<string, string>;
 
 export function useFormWithValidation() {
-  const [values, setValues] = useState<FormValues>({"": ""});
+  const [values, setValues] = useState<FormValues>({ email: "", password: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isValid, setIsValid] = useState(false);
+
+  function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
+    const { name, validationMessage } = event.target;
+    setErrors((previous) => ({ ...previous, [name]: validationMessage }));
+  }
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     const { name, value, validationMessage, form } = event.target;
@@ -15,5 +20,5 @@ export function useFormWithValidation() {
     setIsValid(form ? form.checkValidity() : false);
   }
 
-  return { values, errors, isValid, handleChange };
+  return { values, errors, isValid, handleChange, handleBlur };
 }

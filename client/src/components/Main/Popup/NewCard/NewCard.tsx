@@ -4,6 +4,9 @@ import CurrentUserContext from '../../../../contexts/CurrentUserContext'
 
 
 export function NewCard() {
+  const [ errors, setErrors] = useState({name: '', link: ''})
+  const [apiError, setApiError] = useState('')
+
   const { handleAddCard } = useContext(CurrentUserContext)
 
   const [formData, setFormData] = useState({
@@ -11,20 +14,52 @@ export function NewCard() {
     link: ''
   })
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function updateFieldError(
+    event: React.ChangeEvent<HTMLInputElement> | React.FocusEvent<HTMLInputElement>
+  ) {
+    const { name, validationMessage } = event.currentTarget;
+    setErrors((previous) => ({
+      ...previous,
+      [name]: validationMessage
+    }));
+    setApiError('')
+  }
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
       e.preventDefault()
-      handleAddCard({
-        isLiked: false,
-        _id: '',
-        name: formData.name,
-        link: formData.link,
-        owner: '',
-        createdAt: ''
+
+      const form = e.currentTarget;
+      const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+      const linkInput = form.elements.namedItem('link') as HTMLInputElement;
+
+      setErrors({
+        name: nameInput.validationMessage,
+        link: linkInput.validationMessage
       })
-      setFormData({
-        name: '',
-        link: ''
-      })
+
+      if(!form.checkValidity()) {
+        return;
+      }
+
+      try {
+        await handleAddCard({
+          isLiked: false,
+          _id: '',
+          name: formData.name,
+          link: formData.link,
+          owner: '',
+          createdAt: ''
+        })
+        setFormData({
+          name: '',
+          link: ''
+        })
+        setApiError('')
+      } catch (error) {
+        setApiError(
+          error instanceof Error ? error.message : 'No se pudo crear la tarjeta.'
+        )
+      }
     }
 
   
@@ -42,11 +77,14 @@ export function NewCard() {
           required
           type='text'
           value={formData.name}
-          onChange={(e) => setFormData({...formData, name: e.target.value})}
+          onChange={(e) => {setFormData({...formData, name: e.target.value}); updateFieldError(e)}}
+          onBlur={(e) => updateFieldError(e)}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby="card-name-error"
           
           
         />
-        <span className='popup__error' id='card-name-error'></span>
+        <span className='popup__input-error' id='card-name-error'>{errors.name}</span>
             </label>
             <label className='popup__field'>
                 <input
@@ -57,14 +95,21 @@ export function NewCard() {
           required
           type='url'
           value={formData.link}
-          onChange={(e) => setFormData({...formData, link: e.target.value})}
-          
+          onChange={(e) => {setFormData({...formData, link: e.target.value}); updateFieldError(e)}}
+          onBlur={(e) => updateFieldError(e)}
+          aria-invalid={Boolean(errors.link)}
+          aria-describedby="card-url-error"
         />
-            <span className='popup__error' id='card-url-error'></span>
+            <span className='popup__input-error' id='card-url-error'>{errors.link}</span>
             </label>
           <button className='button popup__button' type='submit' >
             Crear
           </button>
+          {apiError && (
+            <p className='popup__input-error popup__input-error_visible'>
+              {apiError}
+            </p>
+          )}
     </form>
 
 
