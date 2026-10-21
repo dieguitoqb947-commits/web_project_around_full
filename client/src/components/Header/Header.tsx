@@ -16,7 +16,7 @@ function Header() {
   
       function handleLogout() {
       logout();
-      navigate("/login");
+      navigate("/signin");
     }
 
   return (
@@ -34,10 +34,10 @@ function Header() {
           </>
           ) : (
           <>
-          <NavLink to="/login" className={getNavLinkClass}>
+          <NavLink to="/signin" className={getNavLinkClass}>
             Iniciar sesión
           </NavLink>
-          <NavLink to="/register" className={getNavLinkClass}>
+          <NavLink to="/signup" className={getNavLinkClass}>
             Registrarse
           </NavLink>
           </>

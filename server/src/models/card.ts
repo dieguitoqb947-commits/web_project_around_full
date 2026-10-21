@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const cardUrlRegex = /^https?:\/\/(?:www\.)?[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+(?:\/[a-z\d._~:/?%#[\]@!$&'()*+,;=]*)?$/i;
+const cardUrlRegex = /^https?:\/\/(?:www\.)?[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+(?:\/[a-z\d._~:/?%#[\]@!$&'()*+,;=-]*)?$/i;
 
 function isValidCardUrl(url: string): boolean {
   return cardUrlRegex.test(url);

@@ -4,7 +4,7 @@ import { Outlet, Navigate } from "react-router-dom";
 export function ProtectedRoute() {
   const { isAuthenticated, isLoading } = useAuth();
   if (isLoading) return null;
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+  return isAuthenticated ? <Outlet /> : <Navigate to="/signin" replace />;
 }
 
 export function PublicRoute() {

@@ -33,7 +33,7 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
           className="login__logo"
           src="/images/logo.svg"
         />
-        <NavLink className="login__register-link" to="/register">
+        <NavLink className="login__register-link" to="/signup">
           Regístrate
         </NavLink>
       </header>
@@ -48,6 +48,7 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
               className="form__input"
               name="email"
               type="email"
+              autoComplete="email"
               required
               placeholder="Correo electrónico"
               value={values.email ?? ""}
@@ -63,6 +64,7 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
               className="form__input"
               name="password"
               type="password"
+              autoComplete="new-password"
               minLength={8}
               required
               placeholder="Contraseña"
@@ -77,7 +79,7 @@ export default function RegisterPage({ onRegister }: RegisterProps) {
         </button>
         {submitError && <p className="form__error">{submitError}</p>}
         <p className="login__signup-prompt">
-          ¿Ya eres miembro? <NavLink to="/login">Inicia sesión aquí</NavLink>
+          ¿Ya eres miembro? <NavLink to="/signin">Inicia sesión aquí</NavLink>
         </p>
       </form>
     </main>

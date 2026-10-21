@@ -35,7 +35,7 @@ export default function LoginPage({ onLogin }: LoginProps) {
           className="login__logo"
           src="/images/logo.svg"
         />
-        <NavLink className="login__register-link" to="/register">
+        <NavLink className="login__register-link" to="/signup">
           Regístrate
         </NavLink>
       </header>
@@ -50,6 +50,7 @@ export default function LoginPage({ onLogin }: LoginProps) {
               className="form__input"
               name="email"
               type="email"
+              autoComplete="email"
               required
               placeholder="Correo electrónico"
               value={values.email ?? ""}
@@ -65,6 +66,7 @@ export default function LoginPage({ onLogin }: LoginProps) {
               className="form__input"
               name="password"
               type="password"
+              autoComplete="current-password"
               minLength={8}
               required
               placeholder="Contraseña"
@@ -79,7 +81,7 @@ export default function LoginPage({ onLogin }: LoginProps) {
         </button>
         {submitError && <p className="form__error">{submitError}</p>}
         <p className="login__signup-prompt">
-          ¿Aún no eres miembro? <NavLink to="/register">Regístrate aquí</NavLink>
+          ¿Aún no eres miembro? <NavLink to="/signup">Regístrate aquí</NavLink>
         </p>
       </form>
     </main>

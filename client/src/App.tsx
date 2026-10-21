@@ -4,17 +4,17 @@ import Main from './components/Main/Main'
 import Footer from './components/Footer/Footer'
 import { useState, useEffect} from 'react'
 import type { UserData, CardData, PopupConfig } from './types/types'
-import { api } from './utils/Api'
+import { api } from './utils/api'
 import CurrentUserContext from './contexts/CurrentUserContext'
 import { Routes, Route } from "react-router-dom";
 import Login from './components/Login/Login';
 import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
-import { getCurrentUser, signin, signup } from './utils/Auth';
+import { getCurrentUser, signin, signup } from './utils/auth';
 import type { UserCredentials } from './interfaces/UserData';
 import Register from './components/Register/Register';
-import InfoToolTip from './components/InfoToolTip/InfoToolTip';
+import InfoTooltip from './components/InfoTooltip/InfoTooltip';
   
 
 function App() {
@@ -23,8 +23,22 @@ function App() {
     const [popup, setPopup] = useState<PopupConfig | null>(null)
     const [authFeedback, setAuthFeedback] = useState<"success" | "error" | null>(null)
 
-    const { login } = useAuth();
+    const { login, logout, finishLoading } = useAuth();
     const navigate = useNavigate();
+
+    useEffect(() => {
+      const token = localStorage.getItem('auth-token');
+
+      if (!token) {
+        finishLoading();
+        return;
+      }
+
+      getCurrentUser(token)
+        .then((user) => login(token, user))
+        .catch(() => logout())
+        .finally(finishLoading);
+    }, [finishLoading, login, logout]);
 
     const handleLogin = async (credentials: UserCredentials) => {
       try {
@@ -45,7 +59,7 @@ function App() {
     const handleCloseAuthFeedback = () => {
       const wasRegistrationSuccessful = authFeedback === "success";
       setAuthFeedback(null);
-      if (wasRegistrationSuccessful) navigate('/login');
+      if (wasRegistrationSuccessful) navigate('/signin');
     }
 
     useEffect (() => {
@@ -152,11 +166,11 @@ const handleAddCard = async (cardData: CardData) => {
       />
       </Route>
       <Route element={<PublicRoute />}>
-        <Route path="/login" element={<Login onLogin={handleLogin} />} />
-        <Route path="/register" element={<Register onRegister={handleRegister} />} />
+        <Route path="/signin" element={<Login onLogin={handleLogin} />} />
+        <Route path="/signup" element={<Register onRegister={handleRegister} />} />
       </Route>
     </Routes>
-    <InfoToolTip
+    <InfoTooltip
       isOpen={authFeedback !== null}
       isSuccess={authFeedback === "success"}
       onClose={handleCloseAuthFeedback}

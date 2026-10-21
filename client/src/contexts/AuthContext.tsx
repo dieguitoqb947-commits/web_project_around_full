@@ -1,15 +1,14 @@
-import { createContext, useContext, useState } from "react";    
-import type { ReactNode } from "react" 
-import type { AuthUser } from "../utils/Auth"
-import { useEffect } from "react";
-import { getCurrentUser } from "../utils/Auth";
+import { createContext, useCallback, useContext, useState } from "react";
+import type { ReactNode } from "react";
+import type { AuthUser } from "../utils/auth";
 
 type AuthContextValue = {
     currentUser: AuthUser | null,
     isAuthenticated: boolean,
     isLoading: boolean,
     login: (token: string, user: AuthUser) => void,
-    logout: () => void 
+    logout: () => void,
+    finishLoading: () => void,
 }
 
 const AuthContext  =  createContext<AuthContextValue>({
@@ -18,50 +17,31 @@ const AuthContext  =  createContext<AuthContextValue>({
     isAuthenticated: false,
     login: () => {},
     logout: () => {},
+    finishLoading: () => {},
 })
 
 export function AuthProvider({ children }: { children: ReactNode}) {
-    const [currentUser, setCurrentUser] =  useState<AuthUser | null >(null)
-    const [isAuthenticated, setIsAuthtenticated] = useState(false)
+    const [currentUser, setCurrentUser] = useState<AuthUser | null>(null)
+    const [isAuthenticated, setIsAuthenticated] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
 
-    useEffect(() => {
-        const token = localStorage.getItem("auth-token")
-        if (!token) {
-            setIsLoading(false)
-            return
-        }
-
-        getCurrentUser(token).then((user) => {
-            setCurrentUser(user)
-            setIsAuthtenticated(true)
-        })
-        .catch(() =>{
-            localStorage.removeItem("auth-token")
-        })
-        .finally(() => {
-            setIsLoading(false)
-        })   
-    }, [])
-
-    function login(token: string, user: AuthUser) {
+    const login = useCallback((token: string, user: AuthUser) => {
         localStorage.setItem("auth-token", token)
         setCurrentUser(user)
-        setIsAuthtenticated(true)
+        setIsAuthenticated(true)
+    }, [])
 
-    }
-
-    function logout() {
+    const logout = useCallback(() => {
         localStorage.removeItem("auth-token")
-        setIsAuthtenticated(false)
+        setIsAuthenticated(false)
         setCurrentUser(null)
+    }, [])
 
-    }
+    const finishLoading = useCallback(() => setIsLoading(false), [])
+
     return (
-        <AuthContext.Provider value={{ isLoading, currentUser, isAuthenticated, login, logout}}>
-
+        <AuthContext.Provider value={{ isLoading, currentUser, isAuthenticated, login, logout, finishLoading }}>
             {children}
-
         </AuthContext.Provider>
     )
 }

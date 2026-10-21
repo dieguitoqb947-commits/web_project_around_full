@@ -1,17 +1,17 @@
 import { useEffect } from "react";
-import "./InfoToolTip.css";
+import "./InfoTooltip.css";
 
-type InfoToolTipProps = {
+type InfoTooltipProps = {
   isOpen: boolean;
   isSuccess: boolean;
   onClose: () => void;
 };
 
-export default function InfoToolTip({
+export default function InfoTooltip({
   isOpen,
   isSuccess,
   onClose,
-}: InfoToolTipProps) {
+}: InfoTooltipProps) {
   useEffect(() => {
     if (!isOpen) return;
 
