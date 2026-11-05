@@ -11,22 +11,35 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     minlength: 2,
-    maxlength: 30
+    maxlength: 30,
+    default: "Jacques Cousteau"
   },
   about: {
     type: String,
     required: true,
     minlength: 2,
-    maxlength: 30
+    maxlength: 30,
+    default:  "Explorador"
   },
   avatar: {
+    default: "https://practicum-content.s3.us-west-1.amazonaws.com/web-lat/avatar.jpg",
     type: String,
     required: true,
     validate: {
       validator: isValidAvatarUrl,
       message: "El avatar debe ser un enlace URL válido"
     }
-  }
+  },
+
+  email:{
+      type: String,
+      required: true,
+      unique: true
+    },
+  password: {
+      type: String,
+      required: true
+    }
 });
 
 const User = mongoose.model("Users", userSchema)

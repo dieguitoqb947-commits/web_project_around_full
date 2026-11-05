@@ -3,6 +3,8 @@ import router from "./routes/index.js"
 import mongoose from "mongoose"
 import cors  from "cors"
 import { errorHandler } from "./middleware/error-handler.js"
+import { login, createUser } from "./controllers/users.js"
+import { auth } from "./middleware/auth.js"
 
 
 const app = express()
@@ -20,14 +22,9 @@ mongoose.connect("mongodb://localhost:27017/aroundb")
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-app.use((req, res, next) => {
-  req.user = {
-    _id: "6abedb61a4f9630e941205ae",
-  };
-
-  next();
-});
-
+app.post("/signup", createUser)
+app.post("/signin", login)
+app.use(auth)
 app.use(router)
 
 app.use(errorHandler)
