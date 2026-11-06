@@ -1,3 +1,5 @@
+import dotenv from "dotenv"
+dotenv.config()
 import express from "express"
 import router from "./routes/index.js"
 import mongoose from "mongoose"
@@ -5,8 +7,7 @@ import cors  from "cors"
 import { errorHandler } from "./middleware/error-handler.js"
 import { login, createUser } from "./controllers/users.js"
 import { auth } from "./middleware/auth.js"
-import dotenv from "dotenv"
-dotenv.config()
+
 import { loginLimiter, registerLimiter } from "./middleware/limiter.js"
 
 
@@ -21,14 +22,7 @@ const port = Number(PORT)
 
 app.set('trust proxy', 1)
 
-app.use(cors({ origin: CLIENT_ORIGIN }));
-mongoose.connect(process.env.MONGODB_URI!, { maxPoolSize: 10})
-.then(() => {
-  console.warn("Conectado a MongoDB")
-})
-.catch((err) => {
-  console.warn("Error de conexion", err)
-})
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000" }));
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
@@ -48,6 +42,13 @@ app.use(router)
 
 app.use(errorHandler)
 
+mongoose.connect(process.env.MONGODB_URI!, { maxPoolSize: 10})
+.then(() => {
+  console.warn("Conectado a MongoDB")
+})
+.catch((err) => {
+  console.warn("Error de conexion", err)
+})
 
 
 app.listen(port, () => {
