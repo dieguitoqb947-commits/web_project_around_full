@@ -1,14 +1,8 @@
 import type { UserCredentials } from "../interfaces/UserData";
-import type { AuthUser, AuthErrorBody } from "../types/types";
+import type { Person, AuthErrorBody } from "../types/types";
 import type { SigninData } from "../types/types";
 import type { ApiResponse } from "../types/types";
 import type { SignupData } from "../types/types";
-
-type CurrentUserData = {
-  _id: string;
-  email: string;
-};
-
 
 export class AuthApiError extends Error {
   readonly status: number;
@@ -49,42 +43,36 @@ async function authRequest<T>(path: string, options: RequestInit = {}): Promise<
 }
 
 
-export async function getCurrentUser(token: string): Promise<AuthUser> {
+export async function getCurrentUser(token: string): Promise<Person> {
   return validateToken(token);
 }
 
 export async function signin(
   credentials: UserCredentials
-): Promise<{ token: string }> {
+): Promise<{ token: string; user: Person }> {
     const response = await authRequest<ApiResponse<SigninData>>("/signin", {
       method: "POST",
       body: JSON.stringify(credentials),
     });
-    return { token: response.data.token };
+    return { token: response.data.token, user: response.data.user };
 }
 
-export async function signup(credentials: UserCredentials): Promise<AuthUser> {
+export async function signup(credentials: UserCredentials): Promise<Person> {
   const response = await authRequest<ApiResponse<SignupData>>("/signup", {
     method: "POST",
     body: JSON.stringify(credentials),
   });
  
-  return {
-    userId: response.data.userId,
-    email: response.data.email,
-  };
+  return response.data;
 }
 
-export async function validateToken(token: string): Promise<AuthUser> {
-  const response = await authRequest<ApiResponse<CurrentUserData>>("/users/me", {
+export async function validateToken(token: string): Promise<Person> {
+  const response = await authRequest<ApiResponse<Person>>("/users/me", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
     },
   });
  
-  return {
-    userId: response.data._id,
-    email: response.data.email,
-  };
+  return response.data;
 }

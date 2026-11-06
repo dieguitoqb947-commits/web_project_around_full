@@ -1,4 +1,4 @@
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import { Outlet, Navigate } from "react-router-dom";
 
 export function ProtectedRoute() {

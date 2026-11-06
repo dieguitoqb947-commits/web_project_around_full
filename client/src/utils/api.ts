@@ -1,4 +1,4 @@
-import type { UserData } from "../types/types";
+import type { Person } from "../types/types";
 import type { CardData } from "../types/types";
 import type { ApiOptions, UserFormData } from "../types/types";
 
@@ -11,6 +11,17 @@ export default class Api {
     constructor(options: ApiOptions) {
         this.baseUrl = options.baseUrl
         this.headers = options.headers
+    }
+
+    private getHeaders(): { [key: string]: string } {
+        const token = typeof localStorage !== "undefined"
+            ? localStorage.getItem("auth-token")
+            : null
+
+        return {
+            ...this.headers,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        }
     }
 
 
@@ -27,36 +38,36 @@ export default class Api {
     
     }
 
-    async getUserInfo(): Promise<UserData>{
-        const res: Response =  await fetch(`${this.baseUrl}/users/me`, { headers: this.headers})
-        return this.checkResponse<UserData>(res)
+    async getUserInfo(): Promise<Person>{
+        const res: Response =  await fetch(`${this.baseUrl}/users/me`, { headers: this.getHeaders()})
+        return this.checkResponse<Person>(res)
     }
 
 
 
     async getInitialCards(): Promise<CardData[]>{
-        const res: Response =  await fetch(`${this.baseUrl}/cards`, {headers: this.headers})
+        const res: Response =  await fetch(`${this.baseUrl}/cards`, {headers: this.getHeaders()})
         return this.checkResponse<CardData[]>(res)
 
     }
 
-    async editUserInfo(data: UserFormData): Promise<UserData> {
+    async editUserInfo(data: UserFormData): Promise<Person> {
         const res: Response  = await fetch(`${this.baseUrl}/users/me`,{
             method: "PATCH",
-            headers: this.headers,
+            headers: this.getHeaders(),
             body: JSON.stringify({
                 name: data.name,
                 about: data.about
             })
         })
 
-        return this.checkResponse<UserData>(res)
+        return this.checkResponse<Person>(res)
     }
 
     async addCard(data: CardData): Promise<CardData>{
         const res: Response = await fetch(`${this.baseUrl}/cards`, {
             method: "POST",
-            headers: this.headers,
+            headers: this.getHeaders(),
             body: JSON.stringify({
                 name: data.name,
                 link: data.link
@@ -69,7 +80,7 @@ export default class Api {
     async deleteCard(cardId: string): Promise<void> {
         const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}`,{
             method: "DELETE",
-            headers: this.headers,
+            headers: this.getHeaders(),
         })
 
         return this.checkResponse<void>(res)
@@ -79,27 +90,27 @@ export default class Api {
     if (isLiked) {
     const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}/likes`, {
         method: "DELETE",
-        headers: this.headers
+        headers: this.getHeaders()
     });
     return this.checkResponse<CardData>(res);
     } else {
     const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}/likes`, {
         method: "PUT",
-        headers: this.headers
+        headers: this.getHeaders()
     });
     return this.checkResponse<CardData >(res);
         }
     }
 
-    async updateAvatar(data: { avatar: string }): Promise<UserData> {
+    async updateAvatar(data: { avatar: string }): Promise<Person> {
         const res: Response = await fetch(`${this.baseUrl}/users/me/avatar`, {
             method: "PATCH",
-            headers: this.headers,
+            headers: this.getHeaders(),
             body: JSON.stringify({
                 avatar: data.avatar
             })
         })
-        return this.checkResponse<UserData>(res)
+        return this.checkResponse<Person>(res)
     }
 
 

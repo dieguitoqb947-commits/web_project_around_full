@@ -3,14 +3,14 @@ import Header from './components/Header/Header'
 import Main from './components/Main/Main'
 import Footer from './components/Footer/Footer'
 import { useState, useEffect} from 'react'
-import type { UserData, CardData, PopupConfig } from './types/types'
+import type { CardData, PopupConfig } from './types/types'
 import { api } from './utils/api'
 import CurrentUserContext from './contexts/CurrentUserContext'
 import { Routes, Route } from "react-router-dom";
 import Login from './components/Login/Login';
 import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from './contexts/AuthContext';
+import { useAuth } from './hooks/useAuth';
 import { getCurrentUser, signin, signup } from './utils/auth';
 import type { UserCredentials } from './interfaces/UserData';
 import Register from './components/Register/Register';
@@ -18,12 +18,11 @@ import InfoTooltip from './components/InfoTooltip/InfoTooltip';
   
 
 function App() {
-    const [currentUserData, setCurrentUserData] = useState<UserData | null>(null)
     const [cards, setCards] = useState<CardData[]>([])
     const [popup, setPopup] = useState<PopupConfig | null>(null)
     const [authFeedback, setAuthFeedback] = useState<"success" | "error" | null>(null)
 
-    const { login, logout, finishLoading } = useAuth();
+    const { currentUser, isAuthenticated, login, logout, finishLoading, setCurrentUser } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -42,8 +41,7 @@ function App() {
 
     const handleLogin = async (credentials: UserCredentials) => {
       try {
-        const { token } = await signin(credentials);
-        const user = await getCurrentUser(token);
+        const { token, user } = await signin(credentials);
         login(token, user);
         navigate('/');
       } catch {
@@ -63,13 +61,13 @@ function App() {
     }
 
     useEffect (() => {
+      if (!isAuthenticated) {
+        return
+      }
+
       (async () => {
         try {
-          const [userData, initialCards] = await Promise.all([
-            api.getUserInfo(),
-            api.getInitialCards()
-          ]);
-          setCurrentUserData(userData)
+          const initialCards = await api.getInitialCards();
           setCards(initialCards)
           
         } catch (error) {
@@ -77,7 +75,7 @@ function App() {
         }
       })()
         
-    }, [])
+    }, [isAuthenticated])
 
     const handleCardLike = async (card: CardData) => {
     const isLiked = card.isLiked;
@@ -103,13 +101,13 @@ const handleCardDelete = async (card: CardData) => {
 
 const handleUpdateProfile = async (name: string, description: string) => {
   const updatedUser = await api.editUserInfo({ name, about: description });
-  setCurrentUserData(updatedUser);
+  setCurrentUser(updatedUser);
   handleClosePopup();
 };
 
 const handleUpdateAvatar = async (avatarUrl: string) => {
   const updatedUser = await api.updateAvatar({ avatar: avatarUrl });
-  setCurrentUserData(updatedUser);
+  setCurrentUser(updatedUser);
   handleClosePopup();
 };
 
@@ -136,7 +134,7 @@ const handleAddCard = async (cardData: CardData) => {
       <Route 
       path="/" 
       element = {
-    <CurrentUserContext.Provider value={{currentUser: currentUserData, handleUpdateProfile, handleUpdateAvatar, handleAddCard }}>
+    <CurrentUserContext.Provider value={{currentUser, handleUpdateProfile, handleUpdateAvatar, handleAddCard }}>
       <div className="page__content">
         <Header />
         <Main

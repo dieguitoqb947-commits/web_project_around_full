@@ -1,7 +1,6 @@
 
 export type { CardData } from '../interfaces/CardData'
 export type { CurrentUserContextType } from '../interfaces/CurrentUserContextType'
-export type { UserData } from '../interfaces/UserData'
 export type { PopupConfig, PopupProps } from '../interfaces/ModalData'
 
 
@@ -17,9 +16,6 @@ export interface UserFormData {
     about: string
 }
 
-
-
-
 export interface RemoveCardProps {
     onConfirm: () => void;
     onCancel: () => void;
@@ -32,30 +28,20 @@ export type ApiResponse<T> = {
   error: { message: string } | null;
 };
  
-export type SigninData = {
-  token: string;
-  user: {
-    userId: string;
-    email: string;
-    name: string;
-    about: string;
-    avatar: string;
-  };
-};
-
-export type SignupData = {
+export interface Person {
   userId: string;
   email: string;
   name: string;
   about: string;
   avatar: string;
+}
+
+export type SigninData = {
+  token: string;
+  user: Person;
 };
 
-
-export interface AuthUser {
-  userId: string;
-  email: string;
-}
+export type SignupData = Person;
 
 export type AuthErrorBody = {
   error?: string | { message?: string } | null;

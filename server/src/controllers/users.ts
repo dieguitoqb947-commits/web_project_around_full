@@ -54,7 +54,17 @@ export const updateUser = async (req: Request, res: Response) => {
         throw Object.assign(new Error("El usuario no existe"), {statusCode: 404})
     }
 
-    res.status(200).json({success: true, data: user, error: null})
+    res.status(200).json({
+      success: true,
+      data: {
+        userId: user._id,
+        email: user.email,
+        name: user.name,
+        about: user.about,
+        avatar: user.avatar
+      },
+      error: null
+    })
 }
 
 export const updateAvatar = async (req: Request, res: Response) => {
@@ -68,7 +78,17 @@ export const updateAvatar = async (req: Request, res: Response) => {
         throw Object.assign(new Error("El usuario no existe"), {statusCode: 404})
     }
 
-    res.status(200).json({success: true, data: user, error: null})
+    res.status(200).json({
+      success: true,
+      data: {
+        userId: user._id,
+        email: user.email,
+        name: user.name,
+        about: user.about,
+        avatar: user.avatar
+      },
+      error: null
+    })
 }
 
 export const createUser = async (req: Request, res: Response) => {

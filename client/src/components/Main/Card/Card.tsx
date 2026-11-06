@@ -22,7 +22,7 @@ export function Card({ onCardLike, onCardDelete, card, handleOpenPopup }: CardPr
   return (
     <li className='card'>
       <img className='card__image' src={link} alt={name}  onClick={() => handleOpenPopup(card)}/>
-      {card.owner === currentUser?._id && (
+      {card.owner === currentUser?.userId && (
         <button
           aria-label='Delete card'
           className='card__delete-button'
