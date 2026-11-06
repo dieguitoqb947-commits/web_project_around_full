@@ -6,7 +6,7 @@ import Card from "../models/card.js"
 export const getCards = async (req: Request, res: Response) => {
 
     const cards = await Card.find({})
-    const userId = req.user?._id
+    const userId = req.user?.userId
 
       const cardWithIsLiked = cards.map((card) => ({
         ...card.toObject(),
@@ -18,7 +18,7 @@ export const getCards = async (req: Request, res: Response) => {
 }
 
 export const createCard = async (req: Request, res: Response) => {
-    const userId = req.user?._id
+    const userId = req.user?.userId
     const {name, link, } = req.body as {name: string, link: string}
 
     if(!userId){
@@ -42,7 +42,7 @@ export const deleteCard = async (req: Request, res: Response) => {
 export const likeCard = async (req: Request, res: Response) => {
     const card = await Card.findByIdAndUpdate(
         req.params.id,
-        {$addToSet: {likes: req.user?._id}},
+        {$addToSet: {likes: req.user?.userId}},
         {new: true}
     )
 
@@ -50,7 +50,7 @@ export const likeCard = async (req: Request, res: Response) => {
         throw Object.assign(new Error("La tarjeta no existe con ese ID"), {statusCode: 404})
     }
 
-    const userId = req.user?._id
+    const userId = req.user?.userId
 
     const cardWithIsLiked = {
         ...card.toObject(),
@@ -63,14 +63,14 @@ export const likeCard = async (req: Request, res: Response) => {
 export const dislikeCard = async (req: Request, res: Response) => {
     const card = await Card.findByIdAndUpdate(
         req.params.id,
-        {$pull: {likes: req.user?._id}},
+        {$pull: {likes: req.user?.userId}},
         {new: true}
     )
 
       if(!card) {
         throw Object.assign(new Error("La tarjeta no existe"), {statusCode: 404})
     }
-    const userId = req.user?._id
+    const userId = req.user?.userId
 
     const cardWithIsLiked = {
         ...card.toObject(),

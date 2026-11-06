@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import type { ReactNode } from "react";
-import type { AuthUser } from "../utils/auth";
+import type { AuthUser } from "../types/types";
 
 type AuthContextValue = {
     currentUser: AuthUser | null,
