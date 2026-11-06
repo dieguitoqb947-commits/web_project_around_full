@@ -7,19 +7,44 @@ import jwt from 'jsonwebtoken';
 
 
 export const getUsers = async (req: Request, res: Response) => {
-    const users = await User.find({})
+    const users = await User.find({}).select("name about avatar")
     res.status(200).json({success: true, data: users, error: null})
 
 }
 
-  export const getUserById = async (req: Request, res: Response) =>{
-      const user = await User.findById(req.params.id)
+export const getUserById = async (req: Request, res: Response) =>{
+      const userId = req.user?.userId;
+       if (!userId) {
+    throw Object.assign(
+      new Error("No se encontró el usuario autenticado"),
+      { statusCode: 401 }
+    );
+  }
+      const user = await User.findById(req.params.id).select("name about avatar email")
 
         if(!user) {
         throw Object.assign(new Error("El usuario no existe"), {statusCode: 404})
       }
 
-      res.status(200).json({success: true, data: user, error: null})
+      if(user.id.toString() !== userId){
+        res.json({
+          success: true,
+          data: {
+            name: user.name,
+            about: user.about,
+            avatar: user.avatar,
+          },
+          error: null
+        })
+        return
+      }
+
+      res.status(200).json({success: true, data: {
+        name: user.name,
+        about: user.about,
+        avatar: user.avatar,
+        email: user.email
+       }, error: null})
 
 }
 

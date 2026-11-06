@@ -5,13 +5,24 @@ import cors  from "cors"
 import { errorHandler } from "./middleware/error-handler.js"
 import { login, createUser } from "./controllers/users.js"
 import { auth } from "./middleware/auth.js"
+import dotenv from "dotenv"
+dotenv.config()
+import { loginLimiter, registerLimiter } from "./middleware/limiter.js"
 
 
 const app = express()
-const PORT = 3001
+const { PORT, MONGODB_URI, CLIENT_ORIGIN } = process.env
 
-app.use(cors({ origin: "http://localhost:3000" }));
-mongoose.connect("mongodb://localhost:27017/aroundb")
+if (!PORT || !MONGODB_URI || !CLIENT_ORIGIN) {
+  throw new Error("Faltan variables de entorno requeridas")
+}
+
+const port = Number(PORT)
+
+app.set('trust proxy', 1)
+
+app.use(cors({ origin: CLIENT_ORIGIN }));
+mongoose.connect(process.env.MONGODB_URI!, { maxPoolSize: 10})
 .then(() => {
   console.warn("Conectado a MongoDB")
 })
@@ -22,8 +33,16 @@ mongoose.connect("mongodb://localhost:27017/aroundb")
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-app.post("/signup", createUser)
-app.post("/signin", login)
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    data: { status: 'ok' },
+    error: null,
+  });
+});
+
+app.post("/signup", registerLimiter, createUser)
+app.post("/signin", loginLimiter, login)
 app.use(auth)
 app.use(router)
 
@@ -31,6 +50,6 @@ app.use(errorHandler)
 
 
 
-app.listen(PORT, () => {
-  console.warn(`Server running on port ${PORT}`)
+app.listen(port, () => {
+  console.warn(`Server running on port ${port}`)
 })

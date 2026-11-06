@@ -4,18 +4,28 @@ import Card from "../models/card.js"
 
 
 export const getCards = async (req: Request, res: Response) => {
+  const userId = req.user?.userId;
 
-    const cards = await Card.find({})
-    const userId = req.user?.userId
-
-      const cardWithIsLiked = cards.map((card) => ({
-        ...card.toObject(),
-        isLiked: card.likes.some((id) => id.toString() === userId),
-      }))
-
-    res.status(200).json({success: true, data: cardWithIsLiked, error: null,})
-
+if (!userId) {
+  throw Object.assign(
+    new Error("No se encontró el usuario autenticado"),
+    { statusCode: 401 }
+  );
 }
+
+  const cards = await Card.find({ owner: userId }).sort({ createdAt: -1 });
+
+  const cardWithIsLiked = cards.map((card) => ({
+    ...card.toObject(),
+    isLiked: card.likes.some((id) => id.toString() === userId),
+  }));
+
+  res.status(200).json({
+    success: true,
+    data: cardWithIsLiked,
+    error: null,
+  });
+};
 
 export const createCard = async (req: Request, res: Response) => {
     const userId = req.user?.userId
@@ -29,11 +39,35 @@ export const createCard = async (req: Request, res: Response) => {
 }
 
 export const deleteCard = async (req: Request, res: Response) => {
-    const card = await Card.findByIdAndDelete(req.params.id)
 
-    if(!card) {
-        throw Object.assign(new Error("La tarjeta no existe"), {statusCode: 404})
-    }
+    const userId = req.user?.userId;
+
+    if (!userId) {
+  throw Object.assign(
+    new Error("No se encontró el usuario autenticado"),
+    { statusCode: 401 }
+  );
+}
+    const card = await Card.findById(req.params.id)
+
+
+  if (!card) {
+    throw Object.assign(
+      new Error("La tarjeta no existe"),
+      { statusCode: 404 }
+    );
+  }
+
+    if (card.owner.toString() !== userId) {
+    throw Object.assign(
+      new Error("No tienes permiso para eliminar esta tarjeta"),
+      { statusCode: 403 }
+    );
+  }
+
+  await card.deleteOne();
+
+
 
     res.status(200).json({success: true, data: card, error: null})
 
