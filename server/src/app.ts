@@ -12,13 +12,7 @@ import { loginLimiter, registerLimiter } from "./middleware/limiter.js"
 
 
 const app = express()
-const { PORT, MONGODB_URI, CLIENT_ORIGIN } = process.env
-
-if (!PORT || !MONGODB_URI || !CLIENT_ORIGIN) {
-  throw new Error("Faltan variables de entorno requeridas")
-}
-
-const port = Number(PORT)
+const PORT = process.env.PORT || 3001
 
 app.set('trust proxy', 1)
 
@@ -51,6 +45,6 @@ mongoose.connect(process.env.MONGODB_URI!, { maxPoolSize: 10})
 })
 
 
-app.listen(port, () => {
-  console.warn(`Server running on port ${port}`)
+app.listen(PORT, () => {
+  console.warn(`Server running on port ${PORT}`)
 })
