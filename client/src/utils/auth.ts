@@ -14,7 +14,7 @@ export class AuthApiError extends Error {
   }
 }
 
-const AUTH_BASE_URL = "http://localhost:3001";
+const AUTH_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
 async function authRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${AUTH_BASE_URL}${path}`, {
