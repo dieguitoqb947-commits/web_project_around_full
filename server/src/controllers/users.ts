@@ -1,6 +1,6 @@
 import type {Request, Response} from "express"
 import User from "../models/user.js"
-import bcrypt from "bcrypt"
+import bcrypt from "bcryptjs"
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 
