@@ -120,21 +120,17 @@ export const createUser = async (req: Request, res: Response) => {
     const {name, about, avatar, email, password} = req.body as {name: string, about: string, avatar: string, email: string, password: string}
 
     if(!email || !password){
-      res.status(400).json({
-          success: false,
-          data: null,
-          error: { message: "El correo y contraseña son necesarios para registrarse"}
-      })
-      return;
+      throw Object.assign(
+        new Error("El correo y contraseña son necesarios para registrarse"),
+        { statusCode: 400 }
+      );
     }
 
     if(password.length < 8){
-      res.status(400).json({
-         success: false,
-         data: null,
-         error: { message: " La contraseña debe tener al menos 8 caracteres"}
-      })
-      return;
+      throw Object.assign(
+        new Error("La contraseña debe tener al menos 8 caracteres"),
+        { statusCode: 400 }
+      );
     }
 
     const hashedPassword = await bcrypt.hash(password, 10)
@@ -148,12 +144,10 @@ export const createUser = async (req: Request, res: Response) => {
       })
     }catch(err: unknown){
       if( err instanceof mongoose.mongo.MongoServerError && err.code === 11000){
-        res.status(409).json({
-          success: false,
-          data: null,
-          error: { message: "El correo ya está en uso"}
-        })
-        return;
+        throw Object.assign(
+          new Error("El correo ya está en uso"),
+          { statusCode: 409 }
+        );
       }
       throw err;
     }
@@ -163,32 +157,26 @@ export const login = async (req: Request, res: Response) => {
     const{ email, password } = req.body as {email: string, password: string}
 
     if(!email || !password){
-      res.status(400).json({
-        success: false,
-        data: null,
-        error: { message: "El correo y contraseña son necesarios para iniciar sesión"}
-      })
-      return;
+      throw Object.assign(
+        new Error("El correo y contraseña son necesarios para iniciar sesión"),
+        { statusCode: 400 }
+      );
     }
 
     const user = await User.findOne({ email })
     if(!user){
-      res.status(401).json({
-        success: false,
-        data: null,
-        error: { message: "Credenciales inválidas"}
-      })
-      return;
+      throw Object.assign(
+        new Error("Credenciales inválidas"),
+        { statusCode: 401 }
+      );
     }
 
     const isValidPassword = await bcrypt.compare(password, user.password)
     if(!isValidPassword){
-      res.status(401).json({
-        success: false,
-        data: null,
-        error: { message: "Credenciales inválidas"}
-      })
-      return;
+      throw Object.assign(
+        new Error("Credenciales inválidas"),
+        { statusCode: 401 }
+      );
     }
 
     const token = jwt.sign({ userId: user._id}, process.env.JWT_SECRET!, { expiresIn:"7d" })

@@ -1,5 +1,5 @@
 import type { UserCredentials } from "../interfaces/UserData";
-import type { Person, AuthErrorBody } from "../types/types";
+import type { Person } from "../types/types";
 import type { SigninData } from "../types/types";
 import type { ApiResponse } from "../types/types";
 import type { SignupData } from "../types/types";
@@ -26,18 +26,9 @@ async function authRequest<T>(path: string, options: RequestInit = {}): Promise<
     },
   });
   if(!response.ok){
-     const body = (await response.json().catch(() => null)) as AuthErrorBody | null;
-
-     let message  = body?.message; 
-
-     if(typeof body?.error === "string"){
-      message = body.error;
-
-     }else if(body?.error && typeof body.error === "object"){
-      message = body.error.message ?? message;
-     }
-     throw new AuthApiError(response.status,
-      message || `Error ${response.status}`);
+     const body = (await response.json().catch(() => null)) as { message?: string } | null;
+     const message = body?.message || `Error ${response.status}`;
+     throw new AuthApiError(response.status, message);
   }
     
   return (await response.json()) as T;

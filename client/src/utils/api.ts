@@ -29,13 +29,14 @@ export default class Api {
     private async checkResponse<T>(res: Response): Promise<T> {
         const response = await res.json()
         if (!res.ok) {
-            throw new Error(response.message || `Error: ${res.status}`)
+            const message = response.message || `Error: ${res.status}`;
+            throw new Error(message);
         }
 
         return (response && typeof response === "object" && "data" in response
             ? response.data
             : response) as T
-    
+
     }
 
     async getUserInfo(): Promise<Person>{

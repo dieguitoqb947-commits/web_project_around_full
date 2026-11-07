@@ -20,5 +20,5 @@ export const errorHandler = (
   const message =
     statusCode === 500 ? "Ha ocurrido un error en el servidor" : err.message;
 
-  res.status(statusCode).send({ message });
+  res.status(statusCode).json({ message });
 };
