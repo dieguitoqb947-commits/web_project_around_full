@@ -39,20 +39,23 @@ export default class Api {
     }
 
     async getUserInfo(): Promise<Person>{
-        const res: Response =  await fetch(`${this.baseUrl}/users/me`, { headers: this.getHeaders()})
+        const url = `${this.baseUrl.replace(/\/$/, '')}/users/me`;
+        const res: Response =  await fetch(url, { headers: this.getHeaders()})
         return this.checkResponse<Person>(res)
     }
 
 
 
     async getInitialCards(): Promise<CardData[]>{
-        const res: Response =  await fetch(`${this.baseUrl}/cards`, {headers: this.getHeaders()})
+        const url = `${this.baseUrl.replace(/\/$/, '')}/cards`;
+        const res: Response =  await fetch(url, {headers: this.getHeaders()})
         return this.checkResponse<CardData[]>(res)
 
     }
 
     async editUserInfo(data: UserFormData): Promise<Person> {
-        const res: Response  = await fetch(`${this.baseUrl}/users/me`,{
+        const url = `${this.baseUrl.replace(/\/$/, '')}/users/me`;
+        const res: Response  = await fetch(url,{
             method: "PATCH",
             headers: this.getHeaders(),
             body: JSON.stringify({
@@ -65,7 +68,8 @@ export default class Api {
     }
 
     async addCard(data: CardData): Promise<CardData>{
-        const res: Response = await fetch(`${this.baseUrl}/cards`, {
+        const url = `${this.baseUrl.replace(/\/$/, '')}/cards`;
+        const res: Response = await fetch(url, {
             method: "POST",
             headers: this.getHeaders(),
             body: JSON.stringify({
@@ -78,7 +82,8 @@ export default class Api {
     }
 
     async deleteCard(cardId: string): Promise<void> {
-        const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}`,{
+        const url = `${this.baseUrl.replace(/\/$/, '')}/cards/${cardId}`;
+        const res: Response = await fetch(url,{
             method: "DELETE",
             headers: this.getHeaders(),
         })
@@ -87,14 +92,15 @@ export default class Api {
     }
 
     async changeLikeCardStatus(cardId: string, isLiked: boolean): Promise<CardData> {
+    const url = `${this.baseUrl.replace(/\/$/, '')}/cards/${cardId}/likes`;
     if (isLiked) {
-    const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}/likes`, {
+    const res: Response = await fetch(url, {
         method: "DELETE",
         headers: this.getHeaders()
     });
     return this.checkResponse<CardData>(res);
     } else {
-    const res: Response = await fetch(`${this.baseUrl}/cards/${cardId}/likes`, {
+    const res: Response = await fetch(url, {
         method: "PUT",
         headers: this.getHeaders()
     });
@@ -103,7 +109,8 @@ export default class Api {
     }
 
     async updateAvatar(data: { avatar: string }): Promise<Person> {
-        const res: Response = await fetch(`${this.baseUrl}/users/me/avatar`, {
+        const url = `${this.baseUrl.replace(/\/$/, '')}/users/me/avatar`;
+        const res: Response = await fetch(url, {
             method: "PATCH",
             headers: this.getHeaders(),
             body: JSON.stringify({
