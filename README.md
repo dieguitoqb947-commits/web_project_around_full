@@ -31,8 +31,8 @@ El cliente y el servidor se comunican mediante API REST, con CORS configurado pa
 
 ## Despliegues
 
-- **Cliente**: https://webprojectaroundfull-client.vercel.app
-- **Servidor**: https://web-project-around-full-server-lvart.vercel.app
+- **Cliente**: https://web-project-around-full-client-mu.vercel.app
+- **Servidor**: https://web-project-around-full-olive.vercel.app/
 
 ## Requisitos
 
